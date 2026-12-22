@@ -14,9 +14,10 @@ KEY="${DEPLOY_KEY:-$HOME/.ssh/id_miquicombr}"
 REMOTE="public_html"
 VERB=-q; [ "${DEPLOY_DEBUG:-}" = 1 ] && VERB=-vv
 FILES=(index.html style.css terminal.js content.js .htaccess img/*)
-FILES+=(hotwheels/{index.html,style.css,content.js,app.js,colecao.json})
+FILES+=(hotwheels/{index.html,style.css,content.js,app.js})
 shopt -s nullglob  # a pasta de fotos pode estar vazia
 FILES+=(hotwheels/fotos/*.{webp,jpg})
+FILES+=(hotwheels/colecao.json)  # por último: a lista só cita fotos que já subiram
 
 {
   # o "-" ignora o erro se a pasta já existir

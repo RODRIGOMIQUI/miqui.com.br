@@ -19,7 +19,7 @@ HTML, CSS e JavaScript puros: sem framework, sem build, sem dependências.
 Para adicionar carros:
 
 1. Coloque as fotos em `fotos-hotwheels/` (uma por carro). O nome do arquivo vira o nome do modelo, ex.: `Datsun 510.jpg`.
-2. Rode `python3 tools/importar-fotos.py` (precisa do Pillow). Ele reduz as fotos, remove os metadados (GPS) e cria os carros em `hotwheels/colecao.json`.
+2. Rode `python3 tools/importar-fotos.py` (precisa do Pillow). Ele corrige cor, contraste e enquadramento, reduz as fotos, remove os metadados (GPS) e cria os carros em `hotwheels/colecao.json`.
 3. Complete os dados em `hotwheels/colecao.json`. Campos vazios (`null`) não aparecem na página.
    - `categoria`: `mainline`, `premium`, `treasure_hunt`, `super_treasure_hunt`, `rlc` ou `other`
    - `condicao`: `loose`, `carded` ou `damaged_card`
