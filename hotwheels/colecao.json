@@ -1,6 +1,51 @@
 {
   "carros": [
     {
+      "id": "73ea38cc",
+      "modelo": "'65 Chevy Malibu",
+      "marca": "Chevrolet",
+      "ano": 2012,
+      "serie": "Treasure Hunts",
+      "numero": "10/15",
+      "cor": "Verde metálico",
+      "rodas": "PR5",
+      "categoria": "treasure_hunt",
+      "condicao": "loose",
+      "quantidade": 1,
+      "foto": "73ea38cc.webp",
+      "miniatura": "73ea38cc_t.webp"
+    },
+    {
+      "id": "35e0482d",
+      "modelo": "'65 Chevy Malibu",
+      "marca": "Chevrolet",
+      "ano": 2013,
+      "serie": "Easter (Páscoa)",
+      "numero": "3/8",
+      "cor": "Azul acetinado, teto preto",
+      "rodas": "PR5",
+      "categoria": "other",
+      "condicao": "loose",
+      "quantidade": 1,
+      "foto": "35e0482d.webp",
+      "miniatura": "35e0482d_t.webp"
+    },
+    {
+      "id": "5ffc597d",
+      "modelo": "'65 Chevy Malibu",
+      "marca": "Chevrolet",
+      "ano": 2009,
+      "serie": "Pacote com 10 carros",
+      "numero": null,
+      "cor": "Preto acetinado",
+      "rodas": "5SP",
+      "categoria": "other",
+      "condicao": "loose",
+      "quantidade": 1,
+      "foto": "5ffc597d.webp",
+      "miniatura": "5ffc597d_t.webp"
+    },
+    {
       "id": "77496151",
       "modelo": "'65 Chevy Malibu",
       "marca": "Chevrolet",
