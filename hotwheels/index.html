@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garagem do Miqui · Coleção de Hot Wheels</title>
+  <meta name="description" content="A coleção de miniaturas Hot Wheels de Rodrigo Miqui: estante completa, ficha de cada carrinho e lista de desejos.">
+  <meta property="og:title" content="Garagem do Miqui">
+  <meta property="og:description" content="Minha coleção de Hot Wheels, carrinho por carrinho.">
+  <meta property="og:url" content="https://miqui.com.br/hotwheels/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#17343b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2317343b'/><path d='M4 20v-4l5-1 4-5h8l4 5 3 1v4z' fill='%23ff6a13'/><circle cx='10' cy='21' r='3' fill='%23fff'/><circle cx='22' cy='21' r='3' fill='%23fff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="aviso" class="aviso" hidden>Carros de exemplo, visíveis só no seu computador. Coloque suas fotos em <code>fotos-hotwheels/</code> e rode <code>python3 tools/importar-fotos.py</code>.</p>
+
+  <header class="topo">
+    <nav aria-label="Principal">
+      <a href="../">miqui.com.br</a>
+      <span>
+        <a href="./#estante">Estante</a>
+        <a href="./#numeros">Números</a>
+        <a href="./#desejos">Desejos</a>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <div id="lista">
+      <section class="abertura">
+        <div>
+          <h1 id="titulo"></h1>
+          <p id="intro"></p>
+        </div>
+        <p id="placa" class="placa" hidden></p>
+      </section>
+
+      <section id="estante" aria-label="Estante">
+        <form id="filtros" class="filtros" role="search">
+          <label class="busca">Buscar
+            <input type="search" name="q" placeholder="Modelo, série, cor…" autocomplete="off">
+          </label>
+          <label>Marca <select name="marca"><option value="">Todas</option></select></label>
+          <label>Categoria <select name="categoria"><option value="">Todas</option></select></label>
+          <label>Ano <select name="ano"><option value="">Todos</option></select></label>
+          <label>Ordem
+            <select name="ordem">
+              <option value="">Recém-chegados</option>
+              <option value="nome">Nome</option>
+              <option value="ano">Ano</option>
+            </select>
+          </label>
+        </form>
+        <p class="resultado"><span id="contagem" role="status"></span> <button type="button" id="limpar" hidden>Limpar filtros</button></p>
+        <ul id="prateleiras" class="prateleiras"></ul>
+        <p id="vazio" class="vazio" hidden></p>
+      </section>
+
+      <section id="numeros" hidden>
+        <h2>Números</h2>
+        <div id="quadro"></div>
+      </section>
+
+      <section id="desejos" hidden>
+        <h2>Procuro</h2>
+        <p>Tem algum destes para trocar ou vender? Me escreva.</p>
+        <ul id="procurados" class="procurados"></ul>
+      </section>
+    </div>
+
+    <article id="carro" class="carro" tabindex="-1" hidden></article>
+  </main>
+
+  <footer>Página de colecionador, sem vínculo com a Mattel. Hot Wheels é marca registrada da Mattel, Inc.</footer>
+
+  <noscript><p class="vazio">Esta página precisa de JavaScript para montar a estante.</p></noscript>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

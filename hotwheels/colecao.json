@@ -1,0 +1,34 @@
+{
+  "carros": [
+    {
+      "id": "77496151",
+      "modelo": "'65 Chevy Malibu",
+      "marca": "Chevrolet",
+      "ano": 2009,
+      "serie": "Pacote com 10 carros",
+      "numero": null,
+      "cor": "Amarelo perolado",
+      "rodas": "5SP",
+      "categoria": "other",
+      "condicao": "loose",
+      "quantidade": 1,
+      "foto": "77496151.webp",
+      "miniatura": "77496151_t.webp"
+    },
+    {
+      "id": "353e0d75",
+      "modelo": "'65 Chevy Malibu",
+      "marca": "Chevrolet",
+      "ano": 2007,
+      "serie": "Classics (Série 3)",
+      "numero": "3/30",
+      "cor": "Verde-claro Spectraflame",
+      "rodas": "RL5SP (faixa vermelha)",
+      "categoria": "premium",
+      "condicao": "loose",
+      "quantidade": 1,
+      "foto": "353e0d75.webp",
+      "miniatura": "353e0d75_t.webp"
+    }
+  ]
+}

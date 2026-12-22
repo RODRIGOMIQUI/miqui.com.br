@@ -3,3 +3,7 @@
 *.pdf
 github-perfil/
 .deploy.env
+# Fotos originais da coleção: podem ter GPS; só as versões tratadas vão para hotwheels/fotos
+fotos-hotwheels/*
+!fotos-hotwheels/.gitkeep
+__pycache__/

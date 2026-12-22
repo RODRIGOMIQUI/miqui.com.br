@@ -61,7 +61,7 @@
         ['contato', 'como falar comigo'],
         ['ls / cat <arquivo>', 'navegue como num shell de verdade'],
         ['neofetch', 'resumo do sistema (eu)'],
-        ['garagem', 'vroom'],
+        ['garagem', 'minha coleção de Hot Wheels'],
         ['tema', 'alterna verde / âmbar'],
         ['simples', 'versão sem terminal'],
         ['clear', 'limpa a tela'],
@@ -173,6 +173,7 @@
     garagem() {
       print(`<div class="ascii">${esc(CAR)}</div>`);
       print(esc(S.hotwheels || 'Vroom!'), 'c-yellow');
+      if (S.hotwheelsUrl) print(`${c('c-muted', 'coleção:')} ${link(S.hotwheelsUrl, 'abrir a garagem')}`);
     },
 
     tema() {
@@ -291,6 +292,7 @@
       <p class="c-yellow">${esc(S.tagline)}</p>
       <h2>sobre</h2>
       ${S.about.map((p) => `<p>${esc(p)}</p>`).join('')}
+      ${S.hotwheelsUrl ? `<p>${link(S.hotwheelsUrl, 'Ver minha coleção de Hot Wheels')}</p>` : ''}
       <h2>projetos</h2>
       ${S.projects.map((p) => `
         <div class="card">

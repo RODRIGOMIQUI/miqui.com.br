@@ -14,9 +14,13 @@ KEY="${DEPLOY_KEY:-$HOME/.ssh/id_miquicombr}"
 REMOTE="public_html"
 VERB=-q; [ "${DEPLOY_DEBUG:-}" = 1 ] && VERB=-vv
 FILES=(index.html style.css terminal.js content.js .htaccess img/*)
+FILES+=(hotwheels/{index.html,style.css,content.js,app.js,colecao.json})
+shopt -s nullglob  # a pasta de fotos pode estar vazia
+FILES+=(hotwheels/fotos/*.{webp,jpg})
 
 {
-  echo "-mkdir $REMOTE/img"  # o "-" ignora o erro se a pasta já existir
+  # o "-" ignora o erro se a pasta já existir
+  for d in img hotwheels hotwheels/fotos; do echo "-mkdir $REMOTE/$d"; done
   for f in "${FILES[@]}"; do echo "put $f $REMOTE/$f"; done
   for f in "${FILES[@]}"; do echo "chmod 644 $REMOTE/$f"; done
 } | sftp "$VERB" -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes -b - "$HOST" \

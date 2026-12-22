@@ -76,6 +76,7 @@ window.SITE = {
 
   // Easter egg: comando `garagem`
   hotwheels: 'Colecionador de Hot Wheels nas horas vagas.',
+  hotwheelsUrl: 'hotwheels/',
 
   education: [
     { period: '2000', course: 'Pós-graduação, Internet Consultant', school: 'Faculdades Associadas de São Paulo' },

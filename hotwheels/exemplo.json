@@ -1,0 +1,17 @@
+{
+  "desejos": [
+    { "modelo": "Volkswagen Kombi", "detalhe": "Item de exemplo" },
+    { "modelo": "Porsche 935", "detalhe": "Item de exemplo" }
+  ],
+  "carros": [
+    { "id": "ex000001", "modelo": "Nissan Skyline GT-R (R34)", "marca": "Nissan", "ano": 2023, "serie": "HW J-Imports", "numero": "3/10", "cor": "Azul", "categoria": "mainline", "condicao": "loose", "quantidade": 2 },
+    { "id": "ex000002", "modelo": "'67 Camaro", "marca": "Chevrolet", "ano": 2018, "cor": "Vermelho", "categoria": "super_treasure_hunt", "condicao": "carded", "quantidade": 1 },
+    { "id": "ex000003", "modelo": "Porsche 911 GT3 RS", "marca": "Porsche", "ano": 2021, "cor": "Branco", "categoria": "mainline", "condicao": "loose", "quantidade": 1 },
+    { "id": "ex000004", "modelo": "Volkswagen Golf MK2", "marca": "Volkswagen", "ano": 2017, "cor": "Verde", "categoria": "premium", "condicao": "carded", "quantidade": 1 },
+    { "id": "ex000005", "modelo": "Bone Shaker", "marca": "Hot Wheels", "ano": 2006, "cor": "Preto", "categoria": "mainline", "condicao": "loose", "quantidade": 1 },
+    { "id": "ex000006", "modelo": "Toyota Supra", "marca": "Toyota", "ano": 2020, "cor": "Laranja", "categoria": "mainline", "condicao": "loose", "quantidade": 1 },
+    { "id": "ex000007", "modelo": "Datsun 510", "marca": "Datsun", "ano": 2014, "cor": "Amarelo", "categoria": "treasure_hunt", "condicao": "damaged_card", "quantidade": 1 },
+    { "id": "ex000008", "modelo": "Twin Mill", "marca": "Hot Wheels", "ano": 1998, "cor": "Roxo", "categoria": "mainline", "condicao": "loose", "quantidade": 1 },
+    { "id": "ex000009", "modelo": "Ford Mustang Boss 302", "marca": "Ford", "ano": 2012, "cor": "Cinza", "categoria": "mainline", "condicao": "loose", "quantidade": 1 }
+  ]
+}
