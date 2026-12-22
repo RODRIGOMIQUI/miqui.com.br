@@ -22,6 +22,7 @@ Para adicionar carros:
 2. Rode `python3 tools/importar-fotos.py` (precisa do Pillow). Ele corrige cor, contraste e enquadramento, reduz as fotos, remove os metadados (GPS) e cria os carros em `hotwheels/colecao.json`.
 3. Complete os dados em `hotwheels/colecao.json`. Campos vazios (`null`) não aparecem na página.
    - `categoria`: `mainline`, `premium`, `treasure_hunt`, `super_treasure_hunt`, `rlc` ou `other`
+   - Se a `cor` tiver a palavra `ZAMAC`, o carro ganha o selo ZAMAC na estante
    - `condicao`: `loose`, `carded` ou `damaged_card`
 4. Commit e push publicam a página. As fotos originais ficam só no computador.
 

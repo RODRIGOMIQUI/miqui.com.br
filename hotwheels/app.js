@@ -65,9 +65,15 @@
     ? `<img src="fotos/${esc(arquivo)}" alt="${esc([c.modelo, c.cor].filter(Boolean).join(', '))}" ${extra}>`
     : silhueta(c);
 
+  // Selos no canto do nicho: categoria especial e carro sem pintura (ZAMAC na cor)
+  const selos = (c) => [
+    SELOS[c.categoria] && [SELOS[c.categoria], CATEGORIAS[c.categoria]],
+    /\bzamac\b/i.test(c.cor) && ['ZAMAC', 'Metal sem pintura'],
+  ].filter(Boolean);
+
   const nicho = (c) => `<li class="nicho"><a href="?carro=${esc(slug(c))}">
     <div class="vao">
-      ${SELOS[c.categoria] ? `<span class="selo" title="${esc(CATEGORIAS[c.categoria])}">${SELOS[c.categoria]}</span>` : ''}
+      <div class="selos">${selos(c).map(([t, dica]) => `<span class="selo" title="${esc(dica)}">${t}</span>`).join('')}</div>
       ${c.quantidade > 1 ? `<span class="selo qtd">×${c.quantidade}</span>` : ''}
       ${imagem(c, c.miniatura || c.foto, 'loading="lazy"')}
     </div>

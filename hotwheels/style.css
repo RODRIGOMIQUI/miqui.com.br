@@ -103,8 +103,9 @@ button:hover { border-color: var(--pista); color: var(--pista); }
 .nicho a:hover .etiqueta { background: #ffd23f; }
 .nicho a:hover .etiqueta span { color: var(--tinta); }
 .nicho a:focus-visible { outline-offset: -3px; }
-.selo { position: absolute; z-index: 1; top: 8px; left: 8px; padding: 1px 8px; border-radius: 3px; background: #ffd23f; color: var(--tinta); font-weight: 600; font-size: 14px; }
-.selo.qtd { left: auto; right: 8px; background: var(--etiqueta); }
+.selos { position: absolute; z-index: 1; top: 8px; left: 8px; display: flex; gap: 4px; }
+.selo { padding: 1px 8px; border-radius: 3px; background: #ffd23f; color: var(--tinta); font-weight: 600; font-size: 14px; }
+.selo.qtd { position: absolute; z-index: 1; top: 8px; right: 8px; background: var(--etiqueta); }
 .vazio { padding: 48px 20px; text-align: center; background: var(--painel); border-radius: 8px; border-bottom: 14px solid var(--pista); font-size: 18px; }
 
 /* ---------- Números ---------- */
