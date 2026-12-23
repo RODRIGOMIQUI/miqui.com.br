@@ -145,6 +145,18 @@ def gravar(id_, arq):
     img = tratar(abrir(arq))
     salvar(img, FOTOS / f'{id_}.webp', 1600, 85)
     salvar(img, FOTOS / f'{id_}_t.webp', 480, 80)
+    previa(id_)
+
+
+def previa(id_):
+    """Imagem do link nas redes (1200x630, JPG): a foto inteira sobre ela mesma desfocada."""
+    with Image.open(FOTOS / f'{id_}.webp') as im:
+        foto = im.convert('RGB')
+    fundo = ImageOps.fit(foto, (1200, 630), Image.BICUBIC).filter(ImageFilter.GaussianBlur(40))
+    fundo = fundo.point(lambda v: round(v * .6))
+    foto.thumbnail((1200, 630), Image.LANCZOS)
+    fundo.paste(foto, ((1200 - foto.width) // 2, (630 - foto.height) // 2))
+    fundo.save(FOTOS / f'{id_}_p.jpg', quality=85, optimize=True)
 
 
 def salvar(img, destino, lado, qualidade):
@@ -181,6 +193,10 @@ def main():
             'numero': None, 'cor': None, 'rodas': None, 'categoria': 'mainline', 'condicao': 'loose',
             'quantidade': 1, 'foto': f'{id_}.webp', 'miniatura': f'{id_}_t.webp',
         })
+
+    for id_ in ids:  # carros importados antes de existir a prévia
+        if (FOTOS / f'{id_}.webp').exists() and not (FOTOS / f'{id_}_p.jpg').exists():
+            previa(id_)
 
     if novos:
         dados['carros'] = novos + carros  # recém-chegados primeiro

@@ -153,9 +153,10 @@
       </nav>`;
     $('#compartilhar').addEventListener('click', async (e) => {
       const botao = e.currentTarget;
+      const url = new URL(`c/${c.id}.html`, location.href).href; // tem a foto do carro para a prévia nas redes
       try {
-        if (navigator.share) return await navigator.share({ title: document.title, url: location.href });
-        await navigator.clipboard.writeText(location.href);
+        if (navigator.share) return await navigator.share({ title: document.title, url });
+        await navigator.clipboard.writeText(url);
         botao.textContent = 'Link copiado';
       } catch (err) {
         if (err.name !== 'AbortError') botao.textContent = 'Copie o link na barra de endereço';

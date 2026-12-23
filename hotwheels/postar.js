@@ -68,7 +68,8 @@
 
   // ---------- Legenda ----------
   let editada = false;
-  const link = () => G.url + (escolhidos.length === 1 ? `?carro=${escolhidos[0].id}` : `?carros=${escolhidos.map((c) => c.id).join(',')}`);
+  // c/<id>.html tem a foto do carro para a prévia nas redes; com vários, vale a do primeiro
+  const link = () => `${G.url}c/${escolhidos[0].id}.html${escolhidos.length > 1 ? `?carros=${escolhidos.map((c) => c.id).join(',')}` : ''}`;
   const tag = (s) => '#' + norm(s).replace(/[^a-z0-9]/g, '');
 
   function hashtags() {
@@ -121,7 +122,7 @@
     { nome: 'Telegram', url: () => `https://t.me/share/url?url=${q(link())}&text=${q(semLink(''))}` },
     { nome: 'Facebook', url: () => `https://www.facebook.com/sharer/sharer.php?u=${q(link())}`, copia: () => $('#legenda').value },
     { nome: 'LinkedIn', url: () => `https://www.linkedin.com/sharing/share-offsite/?url=${q(link())}`, copia: () => $('#legenda').value },
-    { nome: 'Pinterest', url: () => `https://www.pinterest.com/pin/create/button/?url=${q(link())}&media=${q(`${G.url}fotos/${escolhidos[0].foto}`)}&description=${q(limitada(500))}` },
+    { nome: 'Pinterest', url: () => `https://www.pinterest.com/pin/create/button/?url=${q(link())}&media=${q(`${G.url}fotos/${escolhidos[0].id}_p.jpg`)}&description=${q(limitada(500))}` },
   ];
   const semLink = (troca = CURTO) => $('#legenda').value.replace(link(), troca).replace(/\n{3,}/g, '\n\n').trim();
   const avisar = (t) => { $('#aviso-post').textContent = t; };

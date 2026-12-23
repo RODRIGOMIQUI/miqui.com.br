@@ -7,3 +7,5 @@ github-perfil/
 fotos-hotwheels/*
 !fotos-hotwheels/.gitkeep
 __pycache__/
+# Links de cada carro: o deploy gera (tools/gerar-links.py)
+hotwheels/c/
