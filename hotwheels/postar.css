@@ -1,6 +1,5 @@
 .postar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); gap: 40px; align-items: start; padding-bottom: 60px; }
 .postar h1 { font-size: clamp(40px, 6vw, 64px); margin-bottom: 20px; }
-.postar h3 { font: 700 24px/1.2 var(--titulo); margin: 28px 0 0; }
 .barra { display: flex; gap: 12px; align-items: end; }
 .barra .busca { flex: 1; }
 .postar label { color: var(--suave); font-size: 14px; }
@@ -31,13 +30,25 @@ button:disabled { opacity: .5; cursor: default; border-color: var(--linha); colo
 .previa { position: relative; }
 .previa[aria-busy=true]::after { content: 'Gerando imagens…'; position: sticky; left: 0; flex: none; align-self: center; padding: 6px 12px; background: var(--painel); border-radius: 4px; order: -1; }
 .previa img { flex: none; height: 240px; width: auto; border-radius: 3px; }
+.previa.link { display: block; min-height: 0; padding: 0; overflow: hidden; border: 1px solid var(--linha); }
+.previa.link img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 0; }
+.previa.link p { margin: 0; padding: 10px 12px; }
+.previa.link small { display: block; font-size: 14px; color: var(--suave); }
 .acoes, .redes { display: flex; flex-wrap: wrap; gap: 8px; }
-.principal { background: var(--pista); border-color: var(--pista); color: var(--tinta); }
-.principal:hover { background: #ffd23f; border-color: #ffd23f; color: var(--tinta); }
-.dica { margin: 2px 0 10px; color: var(--suave); }
-.redes a { padding: 8px 14px; border: 1px solid var(--linha); border-radius: 6px; font-weight: 600; text-decoration: none; }
-.redes a:hover { border-color: var(--pista); }
-.redes[inert] { opacity: .5; }
+.post .redes label { position: relative; min-height: 44px; padding: 0 14px; font-weight: 600; border: 1px solid var(--linha); border-radius: 6px; cursor: pointer; }
+.redes input[type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.post .redes label:hover { border-color: var(--pista); }
+.post .redes label:has(:checked) { background: var(--etiqueta); border-color: var(--etiqueta); color: var(--tinta); }
+.redes label:has(:focus-visible) { outline: 3px solid #ffd23f; outline-offset: 2px; }
+.post .juntar { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-bottom: 14px; font-size: 16px; color: var(--texto); }
+.juntar[hidden] { display: none; }
+.juntar input { width: 18px; height: 18px; margin: 0; accent-color: var(--pista); }
+.principal { display: block; padding: 13px 16px; text-align: center; font-size: 18px; font-weight: 600; text-decoration: none; border-radius: 6px; background: var(--pista); color: var(--tinta); }
+.principal:hover { background: #ffd23f; color: var(--tinta); }
+.principal[inert] { opacity: .5; }
+#passos { margin: 14px 0 0; padding-left: 22px; }
+#passos li { margin-bottom: 4px; }
+.post .acoes { margin-top: 16px; }
 .retorno { min-height: 24px; margin: 16px 0 0; color: #ffd23f; }
 .ir { display: none; }
 

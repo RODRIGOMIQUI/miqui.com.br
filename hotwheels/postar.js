@@ -39,16 +39,13 @@
     $('#limpar').disabled = !n;
     $('#vazio').hidden = n > 0;
     $('#editor').hidden = !n;
-    $('#modos').hidden = n < 2;
     $('#ir').hidden = !n;
-    $('#ir').textContent = `Montar post com ${n} ${n === 1 ? 'carrinho' : 'carrinhos'}`;
+    $('#ir').textContent = `Montar postagem com ${n} ${n === 1 ? 'carrinho' : 'carrinhos'}`;
   }
 
   function mudou() {
     pintar();
-    if (!editada) $('#legenda').value = legenda();
-    atualizarTexto();
-    gerar();
+    montar();
   }
 
   $('#carros').addEventListener('click', (e) => {
@@ -57,7 +54,7 @@
     const c = carros[itens.indexOf(li)];
     if (escolhidos.includes(c)) escolhidos = escolhidos.filter((x) => x !== c);
     else if (escolhidos.length < MAX) escolhidos.push(c);
-    else { $('#contagem').textContent = `O limite é de ${MAX} carrinhos por post. Tire um para incluir outro.`; return; }
+    else { $('#contagem').textContent = `O limite é de ${MAX} carrinhos por postagem. Tire um para incluir outro.`; return; }
     mudou();
   });
   $('#busca').addEventListener('input', () => {
@@ -85,76 +82,130 @@
     const modelos = new Set(escolhidos.map((x) => x.modelo));
     return modelos.size === 1 ? `${escolhidos.length} versões do ${c.modelo} na minha coleção` : `${escolhidos.length} carrinhos da minha coleção`;
   }
-  function legenda() {
-    if (!escolhidos.length) return '';
+  function completa() {
     const [c] = escolhidos;
     const mesmo = new Set(escolhidos.map((x) => x.modelo)).size === 1;
     const corpo = escolhidos.length === 1
       ? [[c.serie, c.numero].filter(Boolean).join(' '), c.cor, c.rodas && `Rodas ${c.rodas}`].filter(Boolean).join('\n')
       : escolhidos.map((x) => `• ${[mesmo ? null : x.modelo, x.ano, x.cor].filter(Boolean).join(', ')}`).join('\n');
-    return `${titulo()}\n\n${corpo}\n\n${link()}\n\n${hashtags().join(' ')}`;
+    return `${titulo()}\n\n${corpo}\n\n${endereco()}\n\n${hashtags().join(' ')}`;
   }
-  // Redes com limite: usa a legenda se couber; senão, título, link e as hashtags que couberem.
-  function limitada(max) {
-    const texto = $('#legenda').value.trim();
-    if (texto.length <= max) return texto;
-    const url = link().length <= max / 2 ? link() : G.url;
-    const inicio = editada ? texto.split('\n')[0] : titulo();
+  // Se não couber no limite da rede: título, link e as hashtags que couberem
+  function curta(max) {
+    const url = endereco().length <= max / 2 ? endereco() : G.url;
     const espaco = max - url.length - 2;
-    let r = `${inicio.length > espaco ? `${inicio.slice(0, espaco - 1)}…` : inicio}\n\n${url}`;
+    let r = `${titulo().slice(0, espaco)}\n\n${url}`;
     for (const h of hashtags()) if (r.length + h.length + 2 <= max) r += (r.endsWith(url) ? '\n\n' : ' ') + h;
-    return r.length <= max ? r : r.slice(0, max);
+    return r;
+  }
+  function legenda() {
+    if (rede.soLink) return link();
+    const t = completa();
+    return rede.limite && t.length > rede.limite ? curta(rede.limite) : t;
   }
 
   // ---------- Redes ----------
+  // foto: como ela chega à postagem. 'link' vem no cartão do link; 'anexo' precisa ser anexada;
+  // 'auto' usa o cartão com um carro e anexo com vários, porque o cartão só mostra um.
+  // colar: a rede não aceita texto pela URL, então ele vai para a área de transferência.
   const q = encodeURIComponent;
-  const IMAGEM = [
-    // Instagram e TikTok não aceitam texto pela URL nem têm link clicável na legenda
-    { nome: 'Instagram', url: () => 'https://www.instagram.com/', copia: () => semLink(), max: 20 },
-    { nome: 'TikTok', url: () => 'https://www.tiktok.com/upload', copia: () => semLink(), max: 35 },
-    { nome: 'X', url: () => `https://x.com/intent/post?text=${q(limitada(280))}`, copia: () => limitada(280), max: 4 },
-    { nome: 'Threads', url: () => `https://www.threads.com/intent/post?text=${q(limitada(500))}`, copia: () => limitada(500), max: 20 },
-    { nome: 'Bluesky', url: () => `https://bsky.app/intent/compose?text=${q(limitada(300))}`, copia: () => limitada(300), max: 4 },
-    { nome: 'Facebook', url: () => 'https://www.facebook.com/', copia: () => $('#legenda').value, max: 20 },
+  const texto = () => $('#legenda').value;
+  const REDES = [
+    { nome: 'Instagram', foto: 'anexo', formato: 'retrato', max: 20, limite: 2200, colar: true, linkCurto: true, url: () => 'https://www.instagram.com/' },
+    { nome: 'Stories', foto: 'anexo', formato: 'story', max: 10, colar: true, soLink: true, url: () => 'https://www.instagram.com/' },
+    { nome: 'Facebook', foto: 'auto', formato: 'retrato', max: 20, colar: true, url: () => (anexa() ? 'https://www.facebook.com/' : `https://www.facebook.com/sharer/sharer.php?u=${q(link())}`) },
+    { nome: 'WhatsApp', foto: 'link', url: () => `https://wa.me/?text=${q(texto())}` },
+    { nome: 'Threads', foto: 'auto', formato: 'retrato', max: 20, limite: 500, url: () => `https://www.threads.com/intent/post?text=${q(texto())}` },
+    { nome: 'X', foto: 'auto', formato: 'quadrado', max: 4, limite: 280, url: () => `https://x.com/intent/post?text=${q(texto())}` },
+    { nome: 'TikTok', foto: 'anexo', formato: 'story', max: 35, limite: 2200, colar: true, linkCurto: true, url: () => 'https://www.tiktok.com/upload' },
+    { nome: 'Telegram', foto: 'link', url: () => `https://t.me/share/url?url=${q(link())}&text=${q(texto().replace(link(), '').replace(/\n{3,}/g, '\n\n').trim())}` },
+    { nome: 'Bluesky', foto: 'auto', formato: 'quadrado', max: 4, limite: 300, url: () => `https://bsky.app/intent/compose?text=${q(texto())}` },
+    { nome: 'Pinterest', foto: 'link', limite: 500, url: () => `https://www.pinterest.com/pin/create/button/?url=${q(link())}&media=${q(`${G.url}fotos/${escolhidos[0].id}_p.jpg`)}&description=${q(texto())}` },
+    { nome: 'LinkedIn', foto: 'link', colar: true, url: () => `https://www.linkedin.com/sharing/share-offsite/?url=${q(link())}` },
   ];
-  const LINK = [
-    { nome: 'WhatsApp', url: () => `https://wa.me/?text=${q($('#legenda').value)}` },
-    { nome: 'Telegram', url: () => `https://t.me/share/url?url=${q(link())}&text=${q(semLink(''))}` },
-    { nome: 'Facebook', url: () => `https://www.facebook.com/sharer/sharer.php?u=${q(link())}`, copia: () => $('#legenda').value },
-    { nome: 'LinkedIn', url: () => `https://www.linkedin.com/sharing/share-offsite/?url=${q(link())}`, copia: () => $('#legenda').value },
-    { nome: 'Pinterest', url: () => `https://www.pinterest.com/pin/create/button/?url=${q(link())}&media=${q(`${G.url}fotos/${escolhidos[0].id}_p.jpg`)}&description=${q(limitada(500))}` },
-  ];
-  const semLink = (troca = CURTO) => $('#legenda').value.replace(link(), troca).replace(/\n{3,}/g, '\n\n').trim();
+  let rede = null;
+  const anexa = () => rede.foto === 'anexo' || (rede.foto === 'auto' && escolhidos.length > 1);
+  // Na legenda do Instagram e do TikTok o link não é clicável: vai o endereço curto
+  const endereco = () => (rede.linkCurto ? CURTO : link());
   const avisar = (t) => { $('#aviso-post').textContent = t; };
+  // No celular, o compartilhamento do aparelho entrega a imagem direto ao app
+  const direto = () => anexa() && matchMedia('(pointer: coarse)').matches && !!arquivos.length && !!navigator.canShare?.({ files: arquivos });
 
-  for (const [alvo, redes] of [['#redes-imagem', IMAGEM], ['#redes-link', LINK]]) {
-    redes.forEach((r) => {
-      r.a = Object.assign(document.createElement('a'), { textContent: r.nome, target: '_blank', rel: 'noopener' });
-      r.a.addEventListener('click', () => {
-        const comImagem = redes === IMAGEM;
-        const copiado = r.copia ? copiar(r.copia()) : Promise.resolve(false);
-        if (comImagem) baixar();
-        copiado.then((ok) => {
-          const passos = [];
-          if (comImagem) passos.push(`Anexe ${arquivos.length === 1 ? 'a imagem baixada' : 'as imagens baixadas'} no ${r.nome}.`);
-          if (r.copia) passos.push(ok ? 'A legenda está copiada: é só colar, se ainda não estiver lá.' : 'Não consegui copiar a legenda: use o botão Copiar legenda.');
-          if (comImagem && arquivos.length > r.max) passos.push(`O ${r.nome} aceita até ${r.max} imagens por post; "Todos em uma só" resolve.`);
-          avisar(passos.join(' ') || `${r.nome} aberto em outra aba.`);
-        });
-      });
-      $(alvo).append(r.a);
-    });
-  }
-  function atualizarTexto() {
-    if (!escolhidos.length) return;
-    [...IMAGEM, ...LINK].forEach((r) => { r.a.href = r.url(); });
-    const n = $('#legenda').value.length;
-    $('#tamanho').textContent = `${n} caracteres${n > 280 ? '. No X, no Bluesky e no Threads, vai uma versão curta quando não couber' : ''}`;
-    $('#refazer').hidden = !editada;
+  $('#redes').innerHTML = REDES.map((r) => `<label><input type="radio" name="rede" value="${r.nome}"> ${r.nome}</label>`).join('');
+  $('#redes').addEventListener('change', (e) => {
+    rede = REDES.find((r) => r.nome === e.target.value);
+    try { localStorage.setItem('rede', rede.nome); } catch { /* sem armazenamento: só não lembra */ }
+    editada = false; // cada rede tem o seu texto
+    montar();
+  });
+  try { // já abre na última rede usada
+    rede = REDES.find((r) => r.nome === localStorage.getItem('rede')) || null;
+    if (rede) $(`#redes input[value="${rede.nome}"]`).checked = true;
+  } catch { /* idem */ }
+
+  let enderecoAnterior = '';
+  function montar() {
+    $('#postagem').hidden = !rede;
+    if (!rede || !escolhidos.length) { rodada++; return; }
+    // texto editado à mão fica como está, só o link acompanha a seleção
+    $('#legenda').value = editada ? texto().replace(enderecoAnterior, endereco()) : legenda();
+    enderecoAnterior = endereco();
+    $('#rotulo').textContent = rede.soLink ? 'Link para a figurinha' : 'Texto';
+    $('#legenda').rows = rede.soLink ? 2 : 9;
+    $('#copiar').textContent = rede.soLink ? 'Copiar link' : 'Copiar texto';
+    $('#juntar').hidden = !anexa() || escolhidos.length < 2 || escolhidos.length > rede.max;
+    $('#baixar').hidden = !anexa();
     avisar('');
+    atualizarTexto();
+    if (anexa()) { gerar(); return; }
+    rodada++; // cancela imagens que ainda estejam sendo geradas
+    arquivos = [];
+    const [c] = escolhidos;
+    $('#previa').className = 'previa link';
+    $('#previa').innerHTML = `<img src="fotos/${esc(c.id)}_p.jpg" alt="${esc(c.modelo)}"><p><small>${esc(new URL(G.url).host)}</small><b>${esc(c.ano ? `${c.modelo} (${c.ano})` : c.modelo)}</b></p>`;
+    pronto(true);
+  }
+
+  function atualizarTexto() {
+    const n = texto().length;
+    $('#tamanho').textContent = rede.soLink ? '' : !rede.limite ? `${n} caracteres`
+      : `${n} de ${rede.limite} caracteres${n > rede.limite ? `: passou do limite do ${rede.nome}` : ''}`;
+    $('#refazer').hidden = !editada;
+    $('#postar').href = rede.url();
   }
   $('#legenda').addEventListener('input', () => { editada = true; atualizarTexto(); });
-  $('#refazer').addEventListener('click', () => { editada = false; $('#legenda').value = legenda(); atualizarTexto(); });
+  $('#refazer').addEventListener('click', () => { editada = false; montar(); });
+
+  function mostrarPassos() {
+    const n = arquivos.length;
+    const p = [];
+    if (direto()) {
+      p.push(`Escolha o ${rede.soLink ? 'Instagram' : rede.nome} na lista do aparelho. ${n > 1 ? 'As imagens vão' : 'A imagem vai'} junto.`);
+      p.push(rede.soLink ? 'Adicione a figurinha Link e cole o endereço, que já estará copiado.' : 'Se o texto não aparecer, é só colar: ele já estará copiado.');
+    } else {
+      if (anexa()) p.push(`${n > 1 ? `As ${n} imagens são baixadas` : 'A imagem é baixada'} no seu aparelho: anexe na postagem.`);
+      else p.push(escolhidos.length > 1 ? `A foto do primeiro carrinho vem junto com o link, que abre os ${escolhidos.length}.` : 'A foto vem junto com o link, sem você anexar nada.');
+      if (rede.soLink) p.push('Nos Stories, adicione a figurinha Link e cole o endereço, que já estará copiado. O computador pode não oferecer Stories: use o celular.');
+      else p.push(rede.colar ? 'Cole o texto, que já estará copiado.' : 'O texto já abre preenchido.');
+    }
+    $('#passos').innerHTML = p.map((t) => `<li>${esc(t)}</li>`).join('');
+  }
+
+  $('#postar').addEventListener('click', async (e) => {
+    const compartilha = direto();
+    const copia = rede.colar || compartilha ? copiar(texto()) : null;
+    if (compartilha) {
+      e.preventDefault();
+      try {
+        await navigator.share({ files: arquivos, ...(rede.soLink ? {} : { text: texto() }) });
+      } catch (err) {
+        if (err.name !== 'AbortError') avisar('O aparelho não aceitou o compartilhamento. Baixe a imagem e anexe na rede.');
+      }
+      return;
+    }
+    if (anexa()) baixar();
+    if (copia && !(await copia)) avisar(`Não consegui copiar sozinho: use o botão "${$('#copiar').textContent}".`);
+  });
 
   // ---------- Imagens ----------
   let arquivos = [];
@@ -169,7 +220,7 @@
     return fotos.get(c.id);
   }
 
-  function texto(x, t, px, py, larg, tam, fonte) {
+  function escrever(x, t, px, py, larg, tam, fonte) {
     do { x.font = fonte.replace('%', tam); } while (x.measureText(t).width > larg && (tam -= 1) > 12);
     while (x.measureText(t).width > larg && t.length > 2) t = `${t.slice(0, -2)}…`;
     x.fillText(t, px, py);
@@ -218,13 +269,13 @@
       x.fillStyle = '#13262b';
       x.textBaseline = 'alphabetic';
       if (sozinho) {
-        texto(x, c.modelo, px + p, ey + eh * .5, w - 2 * p, w * .085, "700 %px 'Barlow Condensed'");
+        escrever(x, c.modelo, px + p, ey + eh * .5, w - 2 * p, w * .085, "700 %px 'Barlow Condensed'");
         x.fillStyle = '#41585d';
-        texto(x, [c.ano, c.cor, [c.serie, c.numero].filter(Boolean).join(' ')].filter(Boolean).join('  |  '), px + p, ey + eh * .82, w - 2 * p, w * .04, "500 %px 'Barlow'");
+        escrever(x, [c.ano, c.cor, [c.serie, c.numero].filter(Boolean).join(' ')].filter(Boolean).join('  |  '), px + p, ey + eh * .82, w - 2 * p, w * .04, "500 %px 'Barlow'");
       } else {
-        texto(x, c.modelo, px + p, ey + eh * .45, w - 2 * p, w * .105, "700 %px 'Barlow Condensed'");
+        escrever(x, c.modelo, px + p, ey + eh * .45, w - 2 * p, w * .105, "700 %px 'Barlow Condensed'");
         x.fillStyle = '#41585d';
-        texto(x, [c.ano, c.cor].filter(Boolean).join(', '), px + p, ey + eh * .8, w - 2 * p, w * .07, "500 %px 'Barlow'");
+        escrever(x, [c.ano, c.cor].filter(Boolean).join(', '), px + p, ey + eh * .8, w - 2 * p, w * .07, "500 %px 'Barlow'");
       }
       const selos = [{ treasure_hunt: 'TH', super_treasure_hunt: 'STH', rlc: 'RLC' }[c.categoria], /\bzamac\b/i.test(c.cor) && 'ZAMAC'].filter(Boolean);
       let sx = px + p;
@@ -246,19 +297,21 @@
     return new Promise((ok, erro) => { cv.toBlob((b) => (b ? ok(b) : erro(new Error('canvas'))), 'image/jpeg', .92); });
   }
 
-  const marcado = (n) => $(`input[name=${n}]:checked`).value;
   function pronto(sim) {
-    ['#compartilhar', '#baixar'].forEach((s) => { $(s).disabled = !sim; });
-    $('#redes-imagem').inert = !sim;
+    $('#postar').inert = !sim;
+    $('#postar').textContent = `Postar ${rede.soLink ? 'nos Stories' : `no ${rede.nome}`}`;
+    $('#baixar').disabled = !sim;
     $('#previa').setAttribute('aria-busy', !sim);
+    if (sim) mostrarPassos();
   }
 
   async function gerar() {
     const minha = ++rodada;
     pronto(false);
-    if (!escolhidos.length) return;
-    const formato = marcado('formato');
-    const grupos = marcado('modo') === 'montagem' ? [escolhidos.slice()] : escolhidos.map((c) => [c]);
+    $('#previa').className = 'previa';
+    $('#previa').querySelectorAll('img:not([src^=blob])').forEach((i) => i.parentElement.replaceChildren());
+    const { formato, max } = rede;
+    const grupos = escolhidos.length > max || (escolhidos.length > 1 && $('#juntar input').checked) ? [escolhidos.slice()] : escolhidos.map((c) => [c]);
     const novos = [];
     try {
       await Promise.all(["700 40px 'Barlow Condensed'", "500 28px 'Barlow'", "600 28px 'Barlow'"].map((f) => document.fonts.load(f)));
@@ -277,13 +330,9 @@
     $('#previa').querySelectorAll('img').forEach((i) => URL.revokeObjectURL(i.src));
     $('#previa').replaceChildren(...arquivos.map((f, i) => Object.assign(new Image(), { src: URL.createObjectURL(f), alt: `Imagem ${i + 1} de ${arquivos.length}` })));
     $('#baixar').textContent = arquivos.length === 1 ? 'Baixar imagem' : `Baixar ${arquivos.length} imagens`;
-    $('#compartilhar').hidden = !navigator.canShare?.({ files: arquivos });
-    if ($('#compartilhar').hidden && navigator.canShare?.({ files: arquivos.slice(0, 1) })) {
-      avisar('O aparelho não compartilha tantas imagens de uma vez. Use "Todos em uma só" ou baixe as imagens.');
-    }
     pronto(true);
   }
-  document.querySelectorAll('#editor input[type=radio]').forEach((r) => r.addEventListener('change', gerar));
+  $('#juntar input').addEventListener('change', gerar);
 
   async function baixar() {
     for (const f of arquivos.slice()) {
@@ -299,19 +348,9 @@
 
   $('#baixar').addEventListener('click', baixar);
   $('#copiar').addEventListener('click', async () => {
-    if (await copiar($('#legenda').value)) return avisar('Legenda copiada.');
+    if (await copiar(texto())) return avisar('Copiado.');
     $('#legenda').select();
-    avisar('Selecionei a legenda: copie com Ctrl+C.');
-  });
-  $('#compartilhar').addEventListener('click', async () => {
-    const t = $('#legenda').value;
-    copiar(t); // alguns apps, como o Instagram, ignoram o texto: fica pronto para colar
-    try {
-      await navigator.share({ files: arquivos, text: t });
-      avisar('Se a legenda não apareceu no app, é só colar: ela está copiada.');
-    } catch (e) {
-      if (e.name !== 'AbortError') avisar('O aparelho não aceitou o compartilhamento. Use Baixar imagens.');
-    }
+    avisar('Selecionei o texto: copie com Ctrl+C.');
   });
 
   // No celular, o atalho some quando o editor já está na tela

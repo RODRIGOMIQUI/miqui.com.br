@@ -30,8 +30,9 @@ Para remover um carro, apague o item da lista, as duas imagens dele em `hotwheel
 
 ### Postar nas redes
 
-Em [`/hotwheels/postar.html`](https://miqui.com.br/hotwheels/postar.html) (sem link no site) você escolhe até 20 carrinhos e a página gera
-as imagens e a legenda no próprio navegador. No celular, "Compartilhar pelo aparelho" manda as imagens direto para o app.
+Em [`/hotwheels/postar.html`](https://miqui.com.br/hotwheels/postar.html) (sem link no site) você escolhe os carrinhos (até 20) e a rede,
+e a página monta a postagem com texto, foto e link do jeito que aquela rede aceita (`REDES` em `postar.js`). A foto vai pelo cartão
+do link ou, quando a rede não mostra o cartão ou há vários carros, como imagem gerada no navegador para anexar.
 O link do post é `c/<id>.html`: dá às redes a foto do carrinho (`fotos/<id>_p.jpg`) e leva para a ficha, ou para a estante só com
 os escolhidos (`?carros=id,id`). O deploy gera essas páginas com `tools/gerar-links.py`. `capa.jpg` é a prévia do link da coleção.
 

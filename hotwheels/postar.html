@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="postar.css">
+  <link rel="stylesheet" href="postar.css?v=2">
 </head>
 <body>
   <header class="topo"><nav aria-label="Principal"><a href="./">← Garagem</a></nav></header>
@@ -27,43 +27,32 @@
     </section>
 
     <section id="post" class="post" aria-labelledby="t-post">
-      <h2 id="t-post">Seu post</h2>
-      <p id="vazio">Escolha um ou mais carrinhos para montar o post.</p>
+      <h2 id="t-post">Sua postagem</h2>
+      <p id="vazio">Escolha um carrinho para começar. Dá para juntar vários na mesma postagem.</p>
       <div id="editor" hidden>
         <fieldset>
-          <legend>Formato</legend>
-          <label><input type="radio" name="formato" value="retrato" checked> Retrato 4:5</label>
-          <label><input type="radio" name="formato" value="quadrado"> Quadrado</label>
-          <label><input type="radio" name="formato" value="story"> Story 9:16</label>
+          <legend>Onde você quer postar?</legend>
+          <div id="redes" class="redes"></div>
         </fieldset>
-        <fieldset id="modos">
-          <legend>Imagens</legend>
-          <label><input type="radio" name="modo" value="separadas" checked> Uma por carrinho</label>
-          <label><input type="radio" name="modo" value="montagem"> Todos em uma só</label>
-        </fieldset>
-        <div id="previa" class="previa" tabindex="0" aria-label="Prévia das imagens"></div>
-        <label class="legenda">Legenda <textarea id="legenda" rows="9"></textarea></label>
-        <p class="resultado"><span id="tamanho"></span> <button type="button" id="refazer" hidden>Refazer legenda</button></p>
-
-        <div class="acoes">
-          <button type="button" id="compartilhar" class="principal" hidden>Compartilhar pelo aparelho</button>
-          <button type="button" id="baixar">Baixar imagens</button>
-          <button type="button" id="copiar">Copiar legenda</button>
+        <div id="postagem" hidden>
+          <label class="legenda"><span id="rotulo">Texto</span> <textarea id="legenda" rows="9"></textarea></label>
+          <p class="resultado"><span id="tamanho"></span> <button type="button" id="refazer" hidden>Refazer texto</button></p>
+          <div id="previa" class="previa" tabindex="0" aria-label="Prévia da foto"></div>
+          <label id="juntar" class="juntar"><input type="checkbox"> Juntar todos em uma imagem só</label>
+          <a id="postar" class="principal" target="_blank" rel="noopener"></a>
+          <ol id="passos"></ol>
+          <p id="aviso-post" class="retorno" role="status"></p>
+          <div class="acoes">
+            <button type="button" id="baixar">Baixar imagem</button>
+            <button type="button" id="copiar">Copiar texto</button>
+          </div>
         </div>
-
-        <h3>Postar as imagens</h3>
-        <p class="dica">Baixa as imagens, copia a legenda e abre a rede. Lá, anexe as imagens.</p>
-        <div id="redes-imagem" class="redes"></div>
-        <h3>Postar o link</h3>
-        <p class="dica">Abre a rede com o link destes carrinhos. A prévia mostra a foto do primeiro.</p>
-        <div id="redes-link" class="redes"></div>
-        <p id="aviso-post" class="retorno" role="status"></p>
       </div>
     </section>
   </main>
   <a id="ir" class="ir" href="#post" hidden></a>
 
   <script src="content.js"></script>
-  <script src="postar.js"></script>
+  <script src="postar.js?v=2"></script>
 </body>
 </html>
