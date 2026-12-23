@@ -3,6 +3,7 @@
 window.GARAGEM = {
   titulo: 'Garagem do Miqui',
   intro: 'Minha coleção de Hot Wheels, carrinho por carrinho. Escolha um na estante para ver a ficha completa.',
+  url: 'https://miqui.com.br/hotwheels/', // endereço usado nos posts
   email: 'rodrigo@miqui.com.br',
 
   // A seção só aparece quando houver itens. Exemplo:

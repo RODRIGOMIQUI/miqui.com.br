@@ -28,6 +28,12 @@ Para adicionar carros:
 
 Para remover um carro, apague o item da lista, as duas imagens dele em `hotwheels/fotos/` e a foto original.
 
+### Postar nas redes
+
+Em [`/hotwheels/postar.html`](https://miqui.com.br/hotwheels/postar.html) (sem link no site) você escolhe até 20 carrinhos e a página gera
+as imagens e a legenda no próprio navegador. No celular, "Compartilhar pelo aparelho" manda as imagens direto para o app.
+O link do post (`?carros=id,id`) abre a estante só com aqueles carrinhos. `capa.jpg` é a imagem da prévia do link.
+
 Os textos e a lista de desejos ficam em `hotwheels/content.js`. Enquanto a coleção está vazia, `localhost` mostra
 os carros de `exemplo.json`, que não é publicado.
 

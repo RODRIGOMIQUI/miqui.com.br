@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Postar · Garagem do Miqui</title>
+  <meta name="theme-color" content="#17343b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="postar.css">
+</head>
+<body>
+  <header class="topo"><nav aria-label="Principal"><a href="./">← Garagem</a></nav></header>
+
+  <main class="postar">
+    <section aria-labelledby="t-escolha">
+      <h1 id="t-escolha">Postar carrinhos</h1>
+      <div class="barra">
+        <label class="busca">Buscar <input type="search" id="busca" placeholder="Modelo, série, cor, ano…" autocomplete="off"></label>
+        <button type="button" id="limpar" disabled>Limpar seleção</button>
+      </div>
+      <p id="contagem" class="resultado" role="status"></p>
+      <ul id="carros" class="escolha"></ul>
+    </section>
+
+    <section id="post" class="post" aria-labelledby="t-post">
+      <h2 id="t-post">Seu post</h2>
+      <p id="vazio">Escolha um ou mais carrinhos para montar o post.</p>
+      <div id="editor" hidden>
+        <fieldset>
+          <legend>Formato</legend>
+          <label><input type="radio" name="formato" value="retrato" checked> Retrato 4:5</label>
+          <label><input type="radio" name="formato" value="quadrado"> Quadrado</label>
+          <label><input type="radio" name="formato" value="story"> Story 9:16</label>
+        </fieldset>
+        <fieldset id="modos">
+          <legend>Imagens</legend>
+          <label><input type="radio" name="modo" value="separadas" checked> Uma por carrinho</label>
+          <label><input type="radio" name="modo" value="montagem"> Todos em uma só</label>
+        </fieldset>
+        <div id="previa" class="previa" tabindex="0" aria-label="Prévia das imagens"></div>
+        <label class="legenda">Legenda <textarea id="legenda" rows="9"></textarea></label>
+        <p class="resultado"><span id="tamanho"></span> <button type="button" id="refazer" hidden>Refazer legenda</button></p>
+
+        <div class="acoes">
+          <button type="button" id="compartilhar" class="principal" hidden>Compartilhar pelo aparelho</button>
+          <button type="button" id="baixar">Baixar imagens</button>
+          <button type="button" id="copiar">Copiar legenda</button>
+        </div>
+
+        <h3>Postar as imagens</h3>
+        <p class="dica">Baixa as imagens, copia a legenda e abre a rede. Lá, anexe as imagens.</p>
+        <div id="redes-imagem" class="redes"></div>
+        <h3>Postar o link</h3>
+        <p class="dica">Abre a rede com o link destes carrinhos.</p>
+        <div id="redes-link" class="redes"></div>
+        <p id="aviso-post" class="retorno" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <a id="ir" class="ir" href="#post" hidden></a>
+
+  <script src="content.js"></script>
+  <script src="postar.js"></script>
+</body>
+</html>

@@ -95,7 +95,10 @@
   // ---------- Estante ----------
   function filtrar(p) {
     const termos = norm(p.get('q')).split(/\s+/).filter(Boolean);
-    const r = carros.filter((c) =>
+    // ?carros=id,id: link dos posts, mostra só aqueles, na ordem do post
+    const ids = p.get('carros')?.split(',');
+    const base = ids ? ids.map(achar).filter(Boolean) : carros;
+    const r = base.filter((c) =>
       (!p.get('marca') || c.marca === p.get('marca')) &&
       (!p.get('categoria') || c.categoria === p.get('categoria')) &&
       (!p.get('ano') || String(c.ano) === p.get('ano')) &&
@@ -110,7 +113,7 @@
     $('#prateleiras').innerHTML = r.map(nicho).join('');
     completar();
     $('#contagem').textContent = carros.length ? plural(r.length, 'carrinho na estante', 'carrinhos na estante') : '';
-    $('#limpar').hidden = !FILTROS.some((f) => f !== 'ordem' && p.get(f));
+    $('#limpar').hidden = !['carros', ...FILTROS].some((f) => f !== 'ordem' && p.get(f));
     $('#vazio').hidden = r.length > 0;
     $('#vazio').textContent = carros.length
       ? 'Nenhum carrinho com esses filtros. Limpe os filtros para ver a estante inteira.'
